@@ -56,7 +56,7 @@ export function renderSettingsScreen(): string {
                 </div>
                 <div class="radio-options">
                   <label><input type="radio" name="theme-choice" value="Code vibes theme"> Code vibes theme<div class="theme-line indicator-line"></div></label>
-                  <label><input type="radio" name="theme-choice" value="DA Projects theme"> DA Projects<div class="theme-line indicator-line"></div></label>
+                  <label><input type="radio" name="theme-choice" value="DA Projects theme"> DA Projects theme<div class="theme-line indicator-line"></div></label>
                   <label><input type="radio" name="theme-choice" value="Foods theme"> Foods theme<div class="theme-line indicator-line"></div></label>
                 </div>
               </div>
@@ -137,9 +137,10 @@ export function renderGameScreen(): string {
 /** Renders the two-step game over and winner announcement screen. */
 export function renderGameOverScreen(): string {
   return `
-    <div id="game-over-screen" class="screen-visible">
+    <div id="game-over-screen">
+      <img src="assets/game-over-page/Confetti-4.png" alt="Confetti" id="confetti-img" class="confetti-img hidden">
       <div id="game-over-summary" class="game-over-step">
-        <h1 class="game-over-title">Game over</h1>
+        <h2 class="game-over-title">Game over</h2>
         <p class="final-score-label">Final score</p>
         <div class="final-score-box">
           <div class="score-box blue">Blue <span id="final-score-blue">0</span></div>
@@ -147,7 +148,6 @@ export function renderGameOverScreen(): string {
         </div>
       </div>
       <div id="winner-screen" class="game-over-step hidden">
-        <img src="assets/game-over-page/Confetti-4.png" alt="Confetti" id="confetti-img" class="confetti-img">
         <p id="winner-subtitle" class="winner-subtitle">The winner is</p>
         <h2 id="winner-title" class="winner-title orange">ORANGE PLAYER</h2>
         <img src="assets/game-over-page/chess_pawn_blue-1.png" alt="Winner Icon" id="winner-icon" class="winner-icon">
@@ -156,4 +156,3 @@ export function renderGameOverScreen(): string {
     </div>
   `;
 }
-

@@ -1,4 +1,4 @@
-@import 'abstract/variables';
+@import 'abstract/variables'; 
 @import 'base/base.scss';
 @import 'layout/home.scss';
 @import 'components/button.scss';
@@ -10,7 +10,6 @@
 @import 'layout/game-over.scss';
 @import 'themes/_themes.scss';
 @import 'base/responsive';
-
 
 #app {
     opacity: 1;

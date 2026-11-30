@@ -289,7 +289,6 @@ function switchToWinnerScreen(): void {
     showWinnerResult();
 }
 
-
 /** Determines the match outcome and triggers the winner display. */
 function showWinnerResult(): void {
     const isProjects = document.body.classList.contains('theme-projects');

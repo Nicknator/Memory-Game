@@ -4,9 +4,7 @@ import { MemoryCard, cardTemplate } from './template';
 export function renderScreen(html: string, onRendered?: () => void): void {
   const app = document.getElementById('app');
   if (!app) return;
-
   app.classList.add('is-transitioning');
-
   setTimeout(() => {
     app.innerHTML = html;
     if (onRendered) onRendered();
