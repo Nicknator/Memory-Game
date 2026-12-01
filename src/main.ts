@@ -68,7 +68,6 @@ function showSettingsScreen(): void {
         settingsForm?.addEventListener('change', () => {
             updateLiveDisplays(); updateStartButtonState();
         });
-        themeSwitcher();
         document.getElementById('btnStartGame')?.addEventListener('click', () => handleGameStart());
     });
 }
@@ -261,7 +260,9 @@ function checkGameOver(): void {
     const totalPairs = parseInt(selectedSize) / 2;
     if (scores.blue + scores.orange !== totalPairs) return;
     const finalScores = { blue: scores.blue, orange: scores.orange };
-    renderScreen(renderGameOverScreen(), () => initGameOverView(finalScores));
+    setTimeout(() => {
+        renderScreen(renderGameOverScreen(), () => initGameOverView(finalScores));
+    }, 700);
 }
 
 /** Sets up scores, button listeners, and the transition to the winner screen. */
@@ -315,18 +316,4 @@ function applyWinnerView(sub: string, head: string, colorClass: string, imgSrc: 
         title.className = `winner-title ${colorClass}`;
     }
     if (icon) icon.src = imgSrc;
-}
-
-/** Enables live theme preview updates when hovering over option labels. */
-function themeSwitcher(): void {
-    const themeLabels = document.querySelectorAll('.radio-options label');
-    themeLabels.forEach(label => {
-        label.addEventListener('mouseenter', () => {
-            const input = label.querySelector('input') as HTMLInputElement;
-            if (input) {
-                input.checked = true;
-                updateLiveDisplays(); updateStartButtonState();
-            }
-        });
-    });
 }

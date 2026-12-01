@@ -28,6 +28,9 @@ export function renderGameBoard(
 ): void {
   const board = document.getElementById('game-bord');
   if (!board) return;
+  board.classList.remove('board-16', 'board-24', 'board-36');
+  board.classList.add(`board-${memoryCards.length}`);
   board.innerHTML = memoryCards.map((card) => cardTemplate(card, backfaceImagePath)).join('');
   board.onclick = (e: MouseEvent): void => onCardClick(e);
 }
+

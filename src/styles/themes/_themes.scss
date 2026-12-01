@@ -419,10 +419,6 @@ body.theme-projects #game-over-screen {
         }
     }
 
-    .confetti-img {
-        display: none;
-    }
-
     .winner-title {
         text-transform: none;
 
@@ -468,10 +464,6 @@ body.theme-foods #game-over-screen {
         .score-box.orange::before {
             background-image: url('/assets/game-page/chess_pawn_orange.png');
         }
-    }
-
-    .confetti-img {
-        display: none;
     }
 
     .winner-subtitle {

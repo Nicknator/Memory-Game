@@ -115,7 +115,7 @@
                         transform: scale(1);
                     }
 
-                    ~ .theme-line {
+                    ~.theme-line {
                         visibility: visible;
                     }
                 }
@@ -131,20 +131,11 @@
             }
 
             &:hover {
-                font-weight: bold;
-
                 input[type="radio"] {
-                    border-color: #000000;
-
-                    &::before {
-                        transform: scale(1);
-                    }
-                }
-
-                .theme-line {
-                    visibility: visible;
+                    border-color: #666666;
                 }
             }
+
 
             &:has(input:checked) {
                 font-weight: bold;

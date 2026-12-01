@@ -55,7 +55,7 @@ export function renderSettingsScreen(): string {
                   <h3 class="themeTitelSet"><span> </span>Game themes</h3>
                 </div>
                 <div class="radio-options">
-                  <label><input type="radio" name="theme-choice" value="Code vibes theme"> Code vibes theme<div class="theme-line indicator-line"></div></label>
+                  <label><input type="radio" name="theme-choice" value="Code vibes theme" checked> Code vibes theme<div class="theme-line indicator-line"></div></label>
                   <label><input type="radio" name="theme-choice" value="DA Projects theme"> DA Projects theme<div class="theme-line indicator-line"></div></label>
                   <label><input type="radio" name="theme-choice" value="Foods theme"> Foods theme<div class="theme-line indicator-line"></div></label>
                 </div>
