@@ -131,10 +131,15 @@
             }
 
             &:hover {
+                font-weight: bold;
                 input[type="radio"] {
-                    border-color: #666666;
+                    border-color: #000000;
+                }
+                .theme-line {
+                    visibility: visible;
                 }
             }
+
 
 
             &:has(input:checked) {

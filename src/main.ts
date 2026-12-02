@@ -63,12 +63,54 @@ function showHomescreen(): void {
 function showSettingsScreen(): void {
     document.body.classList.remove('theme-code', 'theme-projects', 'theme-foods', 'theme-gaming');
     renderScreen(renderSettingsScreen(), () => {
-        const settingsForm = document.getElementById('settings-form') as HTMLFormElement | null;
-        updateLiveDisplays(); updateStartButtonState();
-        settingsForm?.addEventListener('change', () => {
-            updateLiveDisplays(); updateStartButtonState();
-        });
+        const form = document.getElementById('settings-form') as HTMLFormElement | null;
+        if (!form) return;
+        restoreSettingsFromStorage(form);
+        updateLiveDisplays();
+        updateStartButtonState();
+        setupThemeHoverPreview(form);
+        form.addEventListener('change', () => { updateLiveDisplays(); updateStartButtonState(); });
         document.getElementById('btnStartGame')?.addEventListener('click', () => handleGameStart());
+    });
+}
+
+/**
+ * Saves the active settings choices into localStorage.
+ * @param theme - The selected theme name.
+ * @param player - The selected starting player color.
+ * @param size - The selected board size.
+ */
+function saveSettingsToStorage(theme: string, player: string, size: string): void {
+    localStorage.setItem('memorySettings', JSON.stringify({ theme, player, size }));
+}
+
+/**
+ * Restores previously saved settings from localStorage onto the form.
+ * @param form - The settings form element.
+ */
+function restoreSettingsFromStorage(form: HTMLFormElement): void {
+    const raw = localStorage.getItem('memorySettings');
+    if (!raw) return;
+    const saved = JSON.parse(raw) as { theme?: string; player?: string; size?: string };
+    (['theme', 'player', 'size'] as const).forEach((key) => {
+        const val = saved[key];
+        const input = val ? form.querySelector<HTMLInputElement>(`input[name="${key}-choice"][value="${val}"]`) : null;
+        if (input) input.checked = true;
+    });
+}
+
+/**
+ * Updates only the right-side preview image when hovering over theme labels.
+ * @param form - The settings form element.
+ */
+function setupThemeHoverPreview(form: HTMLFormElement): void {
+    form.querySelectorAll<HTMLLabelElement>('label:has(input[name="theme-choice"])').forEach((label) => {
+        const input = label.querySelector<HTMLInputElement>('input');
+        label.addEventListener('mouseenter', () => updateThemePreview(input?.value ?? null));
+        label.addEventListener('mouseleave', () => {
+            const checked = form.querySelector<HTMLInputElement>('input[name="theme-choice"]:checked');
+            updateThemePreview(checked?.value ?? null);
+        });
     });
 }
 
@@ -88,14 +130,14 @@ function updateStartButtonState(): void {
  * Handles the game-start process by reading form data, preparing the deck, and rendering the board.
  */
 function handleGameStart(): void {
-    const settingsForm = document.getElementById('settings-form') as HTMLFormElement | null;
-    if (!settingsForm) return;
-    const data = new FormData(settingsForm);
-    const selectedTheme = data.get('theme-choice') as string | null;
-    const selectedPlayer = data.get('player-choice') as string | null;
-    const chosenSize = data.get('size-choice') as string | null;
-    if (!selectedTheme || !selectedPlayer || !chosenSize) return;
-    setupGameFromSettings(data); const config = prepareCards(selectedTheme);
+    const form = document.getElementById('settings-form') as HTMLFormElement | null;
+    if (!form) return; const data = new FormData(form);
+    const theme = data.get('theme-choice') as string | null;
+    const player = data.get('player-choice') as string | null;
+    const size = data.get('size-choice') as string | null;
+    if (!theme || !player || !size) return;
+    saveSettingsToStorage(theme, player, size); setupGameFromSettings(data);
+    const config = prepareCards(theme);
     renderScreen(renderGameScreen(), () => {
         updateHUD(); setupGameEventListeners();
         renderGameBoard(config.cards, config.backface, handleCardClick);
@@ -116,8 +158,9 @@ function setupGameEventListeners(): void {
 }
 
 /**
- * Selects the correct card dataset and backface image based on the selected theme,
- * then cuts the array to fit the chosen board size and shuffles it.
+ * Selects the card dataset and backface image for the chosen theme, slices to board size, and shuffles.
+ * @param theme - The selected theme name.
+ * @returns An object containing the shuffled cards and backface image path.
  */
 function prepareCards(theme: string): { cards: MemoryCard[]; backface: string } {
     let backface = 'assets/game-page/card-backface1.png';
@@ -132,7 +175,10 @@ function prepareCards(theme: string): { cards: MemoryCard[]; backface: string } 
     return { cards, backface };
 }
 
-/** Shuffles a provided array of cards (Fisher-Yates). */
+/**
+ * Shuffles an array of memory cards in place using the Fisher-Yates algorithm.
+ * @param array - The array of memory cards to shuffle.
+ */
 function shuffleArray(array: MemoryCard[]): void {
     for (let i = array.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -140,7 +186,10 @@ function shuffleArray(array: MemoryCard[]): void {
     }
 }
 
-/** Verarbeitet den Klick auf eine Memory-Karte. */
+/**
+ * Handles a click on a memory card.
+ * @param e - The mouse click event.
+ */
 function handleCardClick(e: MouseEvent): void {
     updateHUD();
     const card = (e.target as HTMLElement).closest('.card') as HTMLButtonElement;
@@ -151,7 +200,10 @@ function handleCardClick(e: MouseEvent): void {
     if (flippedCards.length === 2) { checkCardsMatch(); }
 }
 
-/** Visually flips a card over. */
+/**
+ * Visually flips a card over and adds it to the active flipped list.
+ * @param card - The card button element to flip.
+ */
 function flipCard(card: HTMLButtonElement): void {
     card.classList.add('is-flipped');
     flippedCards.push(card);
@@ -183,23 +235,32 @@ function updateLiveDisplays(): void {
     updateSizePreview(data.get('size-choice') as string | null);
 }
 
-/** Updates the theme text and preview image. */
-function updateThemePreview(theme: string | null): void {
-    const textEl = document.getElementById('theme-display');
+/**
+ * Renders only the right-side preview image for a given theme.
+ * @param theme - The selected or hovered theme name.
+ */
+function renderThemePreviewImage(theme: string | null): void {
     const imgBox = document.getElementById('theme-preview-container');
-    if (textEl) {
-        textEl.textContent = theme ? theme.charAt(0).toUpperCase() + theme.slice(1) : 'Choose theme';
-    }
-    if (imgBox) {
-        if (theme && THEME_PREVIEWS[theme]) {
-            imgBox.innerHTML = `<img src="${THEME_PREVIEWS[theme]}" alt="${theme}" class="theme-preview-img">`;
-        } else {
-            imgBox.innerHTML = '';
-        }
-    }
+    if (!imgBox) return;
+    imgBox.innerHTML = theme && THEME_PREVIEWS[theme]
+        ? `<img src="${THEME_PREVIEWS[theme]}" alt="${theme}" class="theme-preview-img">`
+        : '';
 }
 
-/** Updates the selected starting player text. */
+/**
+ * Updates both the theme label text and the preview image.
+ * @param theme - The selected theme name.
+ */
+function updateThemePreview(theme: string | null): void {
+    const textEl = document.getElementById('theme-display');
+    if (textEl) textEl.textContent = theme ? theme.charAt(0).toUpperCase() + theme.slice(1) : 'Choose theme';
+    renderThemePreviewImage(theme);
+}
+
+/**
+ * Updates the selected starting player text.
+ * @param player - The selected player color.
+ */
 function updatePlayerPreview(player: string | null): void {
     const playerEl = document.getElementById('player-color');
     if (playerEl) {
@@ -207,7 +268,10 @@ function updatePlayerPreview(player: string | null): void {
     }
 }
 
-/** Updates the selected board size text. */
+/**
+ * Updates the selected board size text.
+ * @param size - The selected board size.
+ */
 function updateSizePreview(size: string | null): void {
     const sizeEl = document.getElementById('size-display');
     if (!size) {
@@ -233,7 +297,10 @@ function updateHUD(): void {
     }
 }
 
-/** Reads the initial configurations. */
+/**
+ * Reads the initial game configurations from the form.
+ * @param data - The submitted settings form data.
+ */
 function setupGameFromSettings(data: FormData): void {
     currentSettings = {
         theme: data.get('theme-choice') as GameTheme,
@@ -265,7 +332,10 @@ function checkGameOver(): void {
     }, 700);
 }
 
-/** Sets up scores, button listeners, and the transition to the winner screen. */
+/**
+ * Sets up scores, button listeners, and the transition to the winner screen.
+ * @param finalScores - The final scores for both players.
+ */
 function initGameOverView(finalScores: { blue: number; orange: number }): void {
     setFinalScores(finalScores);
     document.getElementById('btn-back-to-start')?.addEventListener('click', () => {
@@ -275,7 +345,10 @@ function initGameOverView(finalScores: { blue: number; orange: number }): void {
     setTimeout(() => switchToWinnerScreen(), 2000);
 }
 
-/** Writes the final scores into the summary screen. */
+/**
+ * Writes the final scores into the summary screen.
+ * @param finalScores - The final scores for both players.
+ */
 function setFinalScores(finalScores: { blue: number; orange: number }): void {
     const finalBlue = document.getElementById('final-score-blue');
     const finalOrange = document.getElementById('final-score-orange');
@@ -304,7 +377,14 @@ function showWinnerResult(): void {
     }
 }
 
-/** Updates the winner screen elements with the result details. */
+/**
+ * Updates the winner screen elements with the result details.
+ * @param sub - The subtitle text above the winner title.
+ * @param head - The main winner title text.
+ * @param colorClass - The CSS color modifier class.
+ * @param imgSrc - The image path for the winner icon.
+ * @param showConfetti - Whether the confetti overlay should be visible.
+ */
 function applyWinnerView(sub: string, head: string, colorClass: string, imgSrc: string, showConfetti: boolean): void {
     const subtitle = document.getElementById('winner-subtitle');
     const title = document.getElementById('winner-title');

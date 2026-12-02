@@ -57,6 +57,14 @@
             align-items: center;
             gap: 8px;
 
+            #score-blue-val,
+            #score-orange-val {
+                display: inline-block;
+                min-width: 24px;
+                text-align: center;
+                font-variant-numeric: tabular-nums;
+            }
+
             &::before {
                 content: var(--score-icon-content, "");
                 width: 24px;

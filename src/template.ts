@@ -4,7 +4,12 @@ export interface MemoryCard {
   memory_image: string;
 }
 
-/** Generates the HTML markup for a single memory card. */
+/**
+ * Generates the HTML markup for a single memory card.
+ * @param card - The memory card data object.
+ * @param backfaceImagePath - The image path for the card backface.
+ * @returns The HTML string for the card button.
+ */
 export function cardTemplate(card: MemoryCard, backfaceImagePath: string): string {
   return `
     <button id="card-${card.id}" data-image="${card.memory_image}" class="card" type="button">
@@ -16,7 +21,10 @@ export function cardTemplate(card: MemoryCard, backfaceImagePath: string): strin
   `;
 }
 
-/** Renders the start homescreen section. */
+/**
+ * Generates the HTML markup for the start homescreen section.
+ * @returns The HTML string for the homescreen.
+ */
 export function renderHomescreen(): string {
   return `
     <section id="homescreen" class="screen-visible">
@@ -37,7 +45,10 @@ export function renderHomescreen(): string {
   `;
 }
 
-/** Renders the game settings section without preselected options. */
+/**
+ * Generates the HTML markup for the game settings section with the default theme preselected.
+ * @returns The HTML string for the settings screen.
+ */
 export function renderSettingsScreen(): string {
   return `
     <section id="settings-screen" class="screen-visible">
@@ -103,7 +114,10 @@ export function renderSettingsScreen(): string {
   `;
 }
 
-/** Renders the active gameplay section including HUD and exit modal. */
+/**
+ * Generates the HTML markup for the active gameplay section including HUD and exit modal.
+ * @returns The HTML string for the game screen.
+ */
 export function renderGameScreen(): string {
   return `
     <section id="game-screen" class="screen-visible">
@@ -134,7 +148,10 @@ export function renderGameScreen(): string {
   `;
 }
 
-/** Renders the two-step game over and winner announcement screen. */
+/**
+ * Generates the HTML markup for the two-step game over and winner announcement screen.
+ * @returns The HTML string for the game over screen.
+ */
 export function renderGameOverScreen(): string {
   return `
     <div id="game-over-screen">
