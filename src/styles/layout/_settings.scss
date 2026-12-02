@@ -132,15 +132,15 @@
 
             &:hover {
                 font-weight: bold;
+
                 input[type="radio"] {
                     border-color: #000000;
                 }
+
                 .theme-line {
                     visibility: visible;
                 }
             }
-
-
 
             &:has(input:checked) {
                 font-weight: bold;
