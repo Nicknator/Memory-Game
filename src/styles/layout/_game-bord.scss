@@ -95,10 +95,9 @@
     .current-player-status {
         font-family: 'Almarai', sans-serif;
         font-size: 26px;
-        line-height: 1;
         color: var(--text-main-color);
         display: flex;
-        align-items: center;
+        align-items: baseline;
 
         #current-player-display {
             font-size: var(--player-text-size, 0);
