@@ -26,6 +26,8 @@ body.theme-code {
         background-color: #E8F3F0;
         border-radius: 8px;
     }
+
+    
 }
 
 body.theme-projects {
@@ -132,6 +134,7 @@ body.theme-projects {
     .current-player-status {
         font-weight: 700;
         font-size: 22px;
+        line-height: 1;
         transition: color 0.2s ease;
 
         &:has(#current-player-display.blue) {
@@ -172,7 +175,6 @@ body.theme-projects {
                 background-color: #{$color-player-orange};
             }
         }
-
     }
 
     .card__face:not(.card__face--back) {
@@ -311,6 +313,7 @@ body.theme-foods {
     .current-player-status {
         font-family: 'Klee One', sans-serif;
         font-size: 32px;
+        line-height: 1;
 
         &:has(#current-player-display.blue),
         &:has(#current-player-display.orange) {
@@ -325,6 +328,7 @@ body.theme-foods {
             height: 28px;
             margin-left: 8px;
             border-radius: 4px;
+            transform: translateY(2px);
 
             &::before {
                 display: none;
@@ -347,8 +351,8 @@ body.theme-foods {
                 background-color: #{$color-player-orange};
             }
         }
-
     }
+
 
     #exit-modal.modal-overlay .modal-box {
         h2 {
