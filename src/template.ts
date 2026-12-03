@@ -114,39 +114,39 @@ export function renderSettingsScreen(): string {
   `;
 }
 
-/**
- * Generates the HTML markup for the active gameplay section including HUD and exit modal.
- * @returns The HTML string for the game screen.
- */
-export function renderGameScreen(): string {
-  return `
-    <section id="game-screen" class="screen-visible">
-      <div class="game-header">
-        <div class="score-display">
-          <div class="score-box blue">Blue <span id="score-blue-val">0</span></div>
-          <div class="score-box orange">Orange <span id="score-orange-val">0</span></div>
-        </div>
-        <div class="current-player-status">
-          Current player: <span id="current-player-display" class="indicator-blue">0</span>
-        </div>
-        <button id="btn-exit-game" class="exit-btn">
-          <img src="assets/game-page/move_item.png" alt="Exit" class="btn-exit-icon">
-          Exit game
-        </button>
-        <div id="exit-modal" class="modal-overlay hidden">
-          <div class="modal-box">
-            <h2>Are you sure you want to quit the game?</h2>
-            <div class="modal-buttons">
-              <button id="btn-back-to-game" class="btn-filled">Back to game</button>
-              <button id="btn-confirm-exit" class="btn-outline">Exit game</button>
+  /**
+   * Generates the HTML markup for the active gameplay section including HUD and exit modal.
+   * @returns The HTML string for the game screen.
+   */
+  export function renderGameScreen(): string {
+    return `
+      <section id="game-screen" class="screen-visible">
+        <div class="game-header">
+          <div class="score-display">
+            <div class="score-box blue">Blue <span id="score-blue-val">0</span></div>
+            <div class="score-box orange">Orange <span id="score-orange-val">0</span></div>
+          </div>
+          <div class="current-player-status">
+            Current player: <span id="current-player-display" class="blue"><img src="assets/game-page/chess_pawn.png" alt="Current player" class="current-player-pawn"></span>
+          </div>
+          <button id="btn-exit-game" class="exit-btn">
+            <img src="assets/game-page/move_item.png" alt="Exit" class="btn-exit-icon">
+            Exit game
+          </button>
+          <div id="exit-modal" class="modal-overlay hidden">
+            <div class="modal-box">
+              <h2>Are you sure you want to quit the game?</h2>
+              <div class="modal-buttons">
+                <button id="btn-back-to-game" class="btn-filled">Back to game</button>
+                <button id="btn-confirm-exit" class="btn-outline">Exit game</button>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-      <div id="game-bord" class="game-bord"></div>
-    </section>
-  `;
-}
+        <div id="game-bord" class="game-bord"></div>
+      </section>
+    `;
+  }
 
 /**
  * Generates the HTML markup for the two-step game over and winner announcement screen.

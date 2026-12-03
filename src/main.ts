@@ -292,7 +292,6 @@ function updateHUD(): void {
     if (scoreBlueDisplay) scoreBlueDisplay.textContent = scores.blue.toString();
     if (scoreOrangeDisplay) scoreOrangeDisplay.textContent = scores.orange.toString();
     if (playerDisplay && activePlayer) {
-        playerDisplay.textContent = activePlayer.charAt(0).toUpperCase() + activePlayer.slice(1);
         playerDisplay.className = activePlayer;
     }
 }

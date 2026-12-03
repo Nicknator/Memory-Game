@@ -106,6 +106,10 @@
             align-items: center;
             color: var(--text-main-color);
 
+            .current-player-pawn {
+                display: none;
+            }
+
             &::before {
                 content: var(--player-icon-content, "");
                 width: 24px;
@@ -131,6 +135,7 @@
                 }
             }
         }
+
     }
 
     .exit-btn {
